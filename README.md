@@ -1,43 +1,45 @@
 # Ultra Adaptativo
 
-Uma skill independente para Claude que ajusta o trabalho à pergunta. Ela orienta o Claude a responder direto quando os dados bastam e a investigar quando um erro pode ter várias causas.
+An independent Claude skill and three Claude Code profiles that adapt response length and verification to the task. Simple requests get a direct answer; uncertain problems receive more investigation. The instructions are in Portuguese and respect the requested language.
 
-**[Baixar a skill para o Claude](./ultra-adaptativo.zip)** · [Ler o SKILL.md](./ultra-adaptativo/SKILL.md) · [Usar no Claude Code](#claude-code)
+This is a community project, not an Anthropic product. It does not change your subscription, quota or message limit.
 
-## Experimente
+## How it works
 
-Depois de ativar a skill, escreva **“Use Ultra Adaptativo”** antes do pedido para chamá-la pelo nome. Deixe o modo por conta do Claude ou indique uma preferência.
+The chat skill chooses a fast, balanced or deep approach for each request, unless you choose a mode. It separates checking depth from response length and avoids redundant tool calls when the available information is sufficient.
 
-| Pedido | O que esperar |
-| --- | --- |
-| “Quanto é 25% de 160? Só o número.” | **Rápido** · `40` |
-| “PNG ou JPEG para um ícone com fundo transparente?” | **Equilibrado** · PNG, porque preserva a transparência do ícone. |
-| “Depois de renascer, meu personagem ganha pontos em dobro. O registro mostra um contato e dois eventos. Como descubro a causa?” | **Profundo** · Conferir se o evento antigo continua conectado e testar a pontuação antes e depois de renascer. |
+Claude Code uses three separate skills: ultra-rapido (low effort), ultra-equilibrado (medium), and ultra-profundo (high). They are distinct from the chat skill; behavior depends on the Claude Code version, model and organization settings.
 
-Você também pode pedir **“Modo profundo. Resuma a conclusão em duas linhas.”** A skill separa o cuidado da verificação do tamanho da resposta.
+## Install in Claude
 
-## Instalação no Claude
+Download [ultra-adaptativo.zip](./ultra-adaptativo.zip) from the repository or latest release. Keep it compressed. In Claude, open Customize > Skills > + > Create skill, choose upload, and enable ultra-adaptativo.
 
-1. Baixe [ultra-adaptativo.zip](./ultra-adaptativo.zip). Mantenha esse arquivo compactado.
-2. No Claude, abra **Personalizar → Habilidades → + → Criar habilidade** e escolha a opção de upload.
-3. Envie o arquivo e ative **ultra-adaptativo** na lista. Se a opção estiver indisponível, confira os [requisitos de habilidades do Claude](https://support.claude.com/pt/articles/12512180-usar-habilidades-no-claude).
+The ZIP contains ultra-adaptativo/SKILL.md. If downloading the whole repository, extract the outer archive first. If upload is unavailable, check Claude's skill requirements. After activation, start with "Use Ultra Adaptativo" and optionally request "modo rapido", "modo equilibrado", "modo profundo" or "automatico".
 
-O ZIP contém apenas `ultra-adaptativo/SKILL.md`. Se você baixou o repositório inteiro, extraia o pacote externo primeiro. Para editar a skill, altere o Markdown e [compacte novamente a pasta](https://support.claude.com/pt/articles/12512198-como-criar-competencias-personalizadas).
+Try: "Use Ultra Adaptativo. Explain in two sentences why a transparent image needs PNG rather than JPEG."
 
-## Claude Code
+## Install in Claude Code
 
-Para usar o controle de esforço nativo, copie as três pastas dentro de [claude-code](./claude-code/) para `.claude/skills/` no seu projeto. Cada pasta deve ficar diretamente em `.claude/skills/`, por exemplo `.claude/skills/ultra-rapido/SKILL.md`.
+Copy the three directories in [claude-code](./claude-code) to your project's .claude/skills/ directory. Each SKILL.md must be directly inside its profile directory, for example .claude/skills/ultra-rapido/SKILL.md.
 
-O Claude Code pode selecionar um perfil pela descrição. Para escolher manualmente, use um destes comandos seguido do pedido.
+Invoke a profile followed by your request, for example: /ultra-rapido Convert this list to JSON. Use /ultra-equilibrado for a localized fix, or /ultra-profundo to investigate a test that fails in parallel. Claude Code may also select a skill by description; effort applies to the turn in which the skill is used.
 
-| Comando | `effort` | Exemplo de uso |
-| --- | --- | --- |
-| `/ultra-rapido` | `low` | Converter uma lista em JSON. |
-| `/ultra-equilibrado` | `medium` | Corrigir o cálculo da média para uma lista vazia e testar. |
-| `/ultra-profundo` | `high` | Investigar por que um teste falha apenas quando roda em paralelo. |
+## Claude with and without the project
 
-Esses perfis são exclusivos do [Claude Code](https://code.claude.com/docs/en/skills). O nível vale até o fim do turno em que o perfil for usado, sujeito ao modelo, aos limites da organização e à [configuração de esforço](https://code.claude.com/docs/en/model-config#adjust-effort-level).
+Without the project, Claude follows its normal instructions and settings. With the chat skill, extra instructions guide checking and response length. With a Claude Code profile, the chosen effort setting also applies. Neither guarantees a shorter or more accurate answer; compare the same tasks and settings.
 
-## Limites
+## Token use and evaluation
 
-No chat, a skill orienta a extensão da resposta e o uso de ferramentas. A ativação automática depende do Claude. Carregar as instruções também consome contexto, então a economia de tokens varia. A skill não altera assinatura, cota ou limite de mensagens.
+No measured savings percentage is published yet. Loading a skill consumes input context; a shorter visible answer is not proof of lower total token use or cost. Results vary by task, model, tools, caching and repeated runs, and can be negative.
+
+Evaluate paired runs on the same representative prompts, in fresh sessions with identical model, settings, tools and context. Repeat each pair, confirm the skill was activated, record provider-reported input, output and cache usage, and independently review answer quality. Include skill overhead, failures and negative results.
+
+Savings (%) = 100 x (baseline total - skill total) / baseline total. A negative value means increased usage. Report per-task and aggregate totals, raw observations, conditions and quality results. Do not claim a general saving from a small or selectively reported sample.
+
+## Contributing
+
+Issues and pull requests are welcome, especially reproducible benchmarks, quality evaluations, installation fixes and translations. Share the model, version, prompt, settings, expected result and actual result. Please discuss major changes in an issue first, and do not post credentials or private data.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
